@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Learning Resource Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>EduHub Learning Platform</h1>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="course.html">Courses</a></li>
+        <li><a href="#announcements">Announcements</a></li>
+        <li><a href="#multimedia">Multimedia</a></li>
+        <li><a href="#resources">Study Materials</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout-container">
+    <main>
+      <!-- Top Welcome Banner -->
+      <section class="course-banner">
+        <h2>Welcome to EduHub &mdash;Pick a topic and dive right in !!</h2>
+        <p>Dive into a new programming language, review lecture demonstrations, or grab your exam prep guides below.</p>
+      </section>
+
+      <!-- Academic Courses & Modules: 2x2 Grid (2 Up, 2 Down) -->
+      <section id="courses">
+        <h2>Academic Courses &amp; Modules</h2>
+        <p>Choose from our 4 core subjects.</p>
+
+        <div class="course-grid">
+          <!-- Top Row, Left: Computer Science and AI (Connects to course.html) -->
+          <article class="course-card">
+            <a href="course.html">
+              <img src="https://img.freepik.com/premium-photo/male-programmer-working-computer-screens-with-programming-code-high-quality-photo-office_1089554-12292.jpg?w=2000" alt="Programmer working on Computer Science and AI code" />
+            </a>
+            <h3><a href="course.html">1. Computer Science &amp; Artificial Intelligence</a></h3>
+            <p>Explore Java, PHP, HTML, CSS, JavaScript, and artificial intelligence modules.</p>
+            <p><a href="course.html">Open CS &amp; AI Course Page &rarr;</a></p>
+          </article>
+
+          <!-- Top Row, Right: Mathematics -->
+          <article class="course-card">
+            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?crop=entropy&cs=tinysrgb&fm=jpg&ixid=M3w3MDgyMDR8MHwxfHNlYXJjaHwxfHx2ZWN0b3IlMjBjYWxjdWx1cyUyQyUyMGxpbmVhciUyMGFsZ2VicmElMkMlMjBkYXRhJTIwc2NpZW5jZSUyQyUyMG1hY2hpbmUlMjBsZWFybmluZ3xlbnwwfDB8fHwxNzQ5ODI0NTc3fDA&ixlib=rb-4.1.0&q=80&utm_medium=referral&w=1200&h=630&fit=crop" alt="Mathematics formulas and linear algebra equations" />
+            <h3>2. Calculus &amp; Linear Algebra</h3>
+            <p>Core mathematical foundations covering matrices, vectors, derivatives, and integrals.</p>
+            <p><a href="#resources">Download Problem Sets</a></p>
+          </article>
+
+          <!-- Bottom Row, Left: Biology -->
+          <article class="course-card">
+            <img src="https://sepwin.ch/en-wAssets/img/slides/weblication/wThumbnails/16c641e9-52edef11@2048w.jpg" alt="General Biology and laboratory science" />
+            <h3>3. General Biology &amp; Lab Science</h3>
+            <p>Explore cell structure, genetics, and experimental laboratory methodology.</p>
+            <p><a href="#resources">Open Lab Manual</a></p>
+          </article>
+
+          <!-- Bottom Row, Right: English -->
+          <article class="course-card">
+            <img src="https://tse1.mm.bing.net/th/id/OIP.Y3mPkRQiaECqyMe7Czxa7wHaE8?r=0&w=1200&h=800&rs=1&pid=ImgDetMain&o=7&rm=3" alt="English Literature and Academic Writing" />
+            <h3>4. English Literature &amp; Academic Writing</h3>
+            <p>Develop critical reading, grammar mastery, academic essay composition, and effective communication.</p>
+            <p><a href="#resources">Open English Guide</a></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Multimedia Section -->
+      <section id="multimedia">
+        <h2>Multimedia Lectures</h2>
+        <p>Watch recorded demonstrations for your modules.</p>
+
+        <figure>
+          <video controls preload="metadata">
+            <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4" />
+            Your browser does not support the HTML5 video tag.
+          </video>
+          <figcaption>Figure 1: Recorded botanical growth time-lapse for Biology Module 3.</figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <!-- Prominent Announcements + Study Materials Sidebar -->
+    <aside id="announcements">
+      <div class="announcement-box">
+        <span class="notice-badge">CAMPUS NOTICE BOARD</span>
+        <h2>Academic Announcements</h2>
+        <p class="announcement-intro">Stay updated with upcoming deadlines, workshops, and exam schedules.</p>
+
+        <ul class="announcement-list">
+          <li>
+            <strong>Nov 30 &bull; CS &amp; AI Lab Submission</strong>
+            <p>Upload your Computer Science &amp; AI practical assignment to the student portal before 11:59 PM.</p>
+          </li>
+          <li>
+            <strong>Dec 03 &bull; English Writing &amp; Grammar Clinic</strong>
+            <p>Join our live peer-review workshop in Hall B to sharpen your academic essay structure and citation skills.</p>
+          </li>
+          <li>
+            <strong>Dec 05 &bull; Extended Library Study Hours</strong>
+            <p>The Main Digital Commons and Reading Hall will remain open until midnight through final exam week.</p>
+          </li>
+          <li>
+            <strong>Dec 12 &bull; Fall Final Examinations Begin</strong>
+            <p>Check your department timetable and download your examination admit card from the student portal.</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Study Materials brought up into the sidebar slot -->
+      <div id="resources" class="sidebar-links">
+        <h2>Study Materials &amp; Tutorials</h2>
+        <ul>
+          <li><a href="course.html">Java &amp; Object-Oriented Programming Notes</a></li>
+          <li><a href="course.html">PHP &amp; Backend Fundamentals</a></li>
+          <li><a href="course.html">HTML5, CSS3 &amp; JavaScript Reference Guide</a></li>
+          <li><a href="#courses">English Grammar &amp; Essay Structure Guide</a></li>
+          <li><a href="#multimedia">Academic Citation &amp; Formatting Rules</a></li>
+          <li><a href="#multimedia">Midterm Practice Questions</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer id="footer">
+    <div class="footer-grid">
+      <div>
+        <h3>EduHub Learning Platform</h3>
+        <p>Providing open academic resources, tutorials, and multimedia learning tools for students.</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="course.html">Courses (CS &amp; AI)</a></li>
+          <li><a href="#announcements">Announcements</a></li>
+          <li><a href="#resources">Study Materials</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact Information</h3>
+        <p>Email: <a href="mailto:support@eduhub.edu">support@eduhub.edu</a></p>
+        <p>&copy; 2026 EduHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
