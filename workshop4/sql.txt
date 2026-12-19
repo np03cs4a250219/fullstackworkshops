@@ -1,0 +1,66 @@
+-- 1. INNER JOIN (Courses with matching resources)
+SELECT 
+    c.CourseID,
+    c.Title AS CourseTitle,
+    s.SubjectName,
+    c.Level,
+    r.ResourceTitle,
+    r.ResourceType
+FROM Course c
+INNER JOIN Subject s ON c.SubjectID = s.SubjectID
+INNER JOIN Resource r ON c.CourseID = r.CourseID
+ORDER BY c.CourseID, r.ResourceID;
+
+-- 2. LEFT JOIN (All courses, including unmatched courses with NULL resources)
+SELECT 
+    c.CourseID,
+    c.Title AS CourseTitle,
+    s.SubjectName,
+    c.Level,
+    r.ResourceTitle,
+    r.ResourceType
+FROM Course c
+INNER JOIN Subject s ON c.SubjectID = s.SubjectID
+LEFT JOIN Resource r ON c.CourseID = r.CourseID
+ORDER BY c.CourseID, r.ResourceID;
+
+-- 3. Query the Reusable View
+SELECT * FROM course_resource_catalog;
+
+-- 4. Aggregation and GROUP BY (Resources per course)
+SELECT 
+    c.CourseID,
+    c.Title AS CourseTitle,
+    c.Level,
+    COUNT(r.ResourceID) AS TotalResources
+FROM Course c
+LEFT JOIN Resource r ON c.CourseID = r.CourseID
+GROUP BY c.CourseID, c.Title, c.Level
+ORDER BY TotalResources DESC;
+
+-- 5. Common Table Expression (CTE)
+WITH CourseResourceSummary AS (
+    SELECT 
+        c.CourseID,
+        c.Title AS CourseTitle,
+        s.SubjectName,
+        c.Level,
+        c.DurationWeeks,
+        COUNT(r.ResourceID) AS ResourceCount
+    FROM Course c
+    INNER JOIN Subject s ON c.SubjectID = s.SubjectID
+    LEFT JOIN Resource r ON c.CourseID = r.CourseID
+    GROUP BY c.CourseID, c.Title, s.SubjectName, c.Level, c.DurationWeeks
+)
+SELECT 
+    CourseTitle,
+    SubjectName,
+    Level,
+    DurationWeeks,
+    ResourceCount,
+    CASE 
+        WHEN ResourceCount = 0 THEN 'Needs Study Materials'
+        ELSE 'Ready for Students'
+    END AS ContentStatus
+FROM CourseResourceSummary
+ORDER BY ResourceCount DESC;
